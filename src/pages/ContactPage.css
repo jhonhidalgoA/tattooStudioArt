@@ -136,28 +136,13 @@
   margin-top: 0.5rem;
 }
 
-.contact__socials-row span {
+.contact__socials-row > span {
   font-weight: 600;
   color: var(--text, #ffffff);
 }
 
 .contact__social-icons {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.contact__social-icons a {
-  display: grid;
-  place-items: center;
-  transition: all 0.2s ease;
-}
-
-.contact__social-icons a img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  filter: brightness(0.8);
-  transition: filter 0.2s ease;
+  gap: 1.75rem;
 }
 
 /* Columna Derecha: Tarjeta de Formulario con marco dorado interior */

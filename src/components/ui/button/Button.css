@@ -1,0 +1,113 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body, inherit);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent, #c5a572);
+  outline-offset: 3px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Link: texto con línea fina y flecha ---------- */
+.btn--link {
+  gap: 0.9rem;
+  padding: 0.4rem 0;
+  color: var(--accent, #c5a572);
+  transition: color 0.25s ease;
+}
+
+.btn--link .btn__line {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.35s var(--ease-out, ease);
+}
+
+.btn--link .btn__arrow {
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-out, ease);
+}
+
+.btn--link:hover .btn__line,
+.btn--link:focus-visible .btn__line {
+  width: 64px;
+}
+
+.btn--link:hover .btn__arrow,
+.btn--link:focus-visible .btn__arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Outline: contorno dorado, esquinas casi rectas ---------- */
+.btn--outline {
+  min-height: 3.125rem;
+  padding: 0 2.25rem;
+  border: 1px solid var(--accent, #c5a572);
+  border-radius: 2px;
+  color: var(--text, #f1ede6);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background: color-mix(in srgb, var(--accent, #c5a572) 12%, transparent);
+  color: var(--accent, #c5a572);
+}
+
+/* ---------- Solid: dorado lleno con filete interior ---------- */
+.btn--solid {
+  min-height: 3.625rem;
+  padding: 0 2rem;
+  border-radius: 2px;
+  background: var(--accent, #c5a572);
+  color: var(--on-accent, #111111);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  box-shadow:
+    inset 0 0 0 4px var(--accent, #c5a572),
+    inset 0 0 0 5px rgba(17, 17, 17, 0.4);
+  transition:
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.btn--solid:hover:not(:disabled),
+.btn--solid:focus-visible {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 0 0 4px var(--accent, #c5a572),
+    inset 0 0 0 5px rgba(17, 17, 17, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn--link .btn__line,
+  .btn--link .btn__arrow {
+    transition: none;
+  }
+}

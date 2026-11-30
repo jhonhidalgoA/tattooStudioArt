@@ -1,16 +1,26 @@
 import { Phone, Mail, MapPin } from "lucide-react";
 import { footerData } from "../../src/components/data/footerData";
-
+import SocialLinks from "../components/ui/SocialLink/SocialLink";
 import Title from "../components/ui/title/Title";
 
 import Facebook from "../../src/assets/icons/facebook.png";
 import Instagram from "../../src/assets/icons/instagram.png";
-import Whatapp from "../../src/assets/icons/whatsapp.png";
+import Whatsapp from "../../src/assets/icons/whatsapp.png";
 
 import "./ContactPage.css";
 
+const studioSocials = {
+  facebook: { url: "https://facebook.com", icon: Facebook },
+  instagram: { url: "https://instagram.com", icon: Instagram },
+  whatsapp: {
+    url: `https://wa.me/${footerData.contact.phoneHref.replace("+", "")}`,
+    icon: Whatsapp,
+  },
+};
+
 export default function ContactPage() {
-  const { contact } = footerData;
+  const { contact, studioName } = footerData;
+
   const handleSubmit = (e) => {
     e.preventDefault();
   };
@@ -35,11 +45,11 @@ export default function ContactPage() {
                 <MapPin size={28} aria-hidden="true" />
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    `${contact.address}, ${contact.city}`,
+                    contact.address,
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Ver ubicación: ${contact.address}, ${contact.city}`}
+                  aria-label={`Ver ubicación: ${contact.address}`}
                 >
                   {contact.address}
                 </a>
@@ -62,17 +72,11 @@ export default function ContactPage() {
 
             <div className="contact__socials-row">
               <span>Síguenos:</span>
-              <div className="contact__social-icons">
-                <a href="#" aria-label="Facebook">
-                  <img src={Facebook} alt="" />
-                </a>
-                <a href="#" aria-label="Instagram">
-                  <img src={Instagram} alt="" />
-                </a>
-                <a href="#" aria-label="Whatapp">
-                  <img src={Whatapp} alt="" />
-                </a>
-              </div>
+              <SocialLinks
+                items={studioSocials}
+                ownerName={studioName}
+                className="contact__social-icons"
+              />
             </div>
           </div>
 

@@ -41,12 +41,6 @@
   flex-shrink: 0;
 }
 
-.artist-card__img-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .artist-card__img-wrapper > img {
   width: 100%;
   height: 100%;
@@ -79,13 +73,12 @@
   opacity: 1;
 }
 
-/* Redes: arriba a la derecha de la foto, por encima del enlace de la tarjeta */
+/* Redes: arriba a la derecha de la foto, en columna vertical */
 .artist-card__socials {
   position: absolute;
   top: var(--inset);
   right: var(--inset);
   z-index: 4;
-  display: flex;
   flex-direction: column;
   gap: 10px;
   opacity: 0;
@@ -95,9 +88,7 @@
     transform var(--duration-slow) var(--ease-out);
 }
 
-.artist-card__socials a {
-  display: grid;
-  place-items: center;
+.artist-card__socials .social-links__link {
   width: 44px;
   height: 44px;
   border: 1px solid rgb(233 226 214 / 0.3);
@@ -109,20 +100,19 @@
     border-color var(--duration-base) var(--ease-out);
 }
 
-.artist-card__socials a img {
+.artist-card__socials .social-links__link img {
   width: 22px;
   height: 22px;
-  object-fit: contain;
   filter: invert(0.92);
   transition: filter var(--duration-base) var(--ease-out);
 }
 
-.artist-card__socials a:is(:hover, :focus-visible) {
+.artist-card__socials .social-links__link:is(:hover, :focus-visible) {
   background: var(--accent);
   border-color: var(--accent);
 }
 
-.artist-card__socials a:is(:hover, :focus-visible) img {
+.artist-card__socials .social-links__link:is(:hover, :focus-visible) img {
   filter: none;
   mix-blend-mode: multiply;
 }
@@ -283,17 +273,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .artist-card::after,
-  .artist-card__img-wrapper > img,
-  .artist-card__img-wrapper::before,
-  .artist-card__socials,
-  .artist-card__socials a,
-  .artist-card__socials a img,
-  .artist-card__profile,
-  .artist-card__tag-line,
-  .artist-card__text,
-  .artist-card__tag,
-  .artist-card__name,
-  .artist-card__info {
-    transition: none;
-  }
-}
+  .artist-card__img-wrapper >

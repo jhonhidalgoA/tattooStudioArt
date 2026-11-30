@@ -1,0 +1,65 @@
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-links__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.social-links__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.125rem; /* ~50px, alineado con la altura del botón outline */
+  height: 3.125rem;
+  border-radius: 4px;
+  background: #262523;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.social-links__link img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  object-fit: contain;
+  /* Ícono claro/blanco en estado normal */
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+  transition: filter 0.22s ease, opacity 0.22s ease;
+}
+
+/* Estado activo (por ejemplo, en hover / focus) */
+.social-links__link:hover,
+.social-links__link:focus-visible {
+  background: var(--accent, #c5a572);
+  border-color: var(--accent, #c5a572);
+  outline: none;
+}
+
+.social-links__link:hover img,
+.social-links__link:focus-visible img {
+  /* Ícono oscuro sobre fondo dorado */
+  filter: brightness(0) saturate(100%) invert(7%) sepia(6%) saturate(420%) hue-rotate(340deg) brightness(95%) contrast(102%);
+  opacity: 1;
+}
+
+.social-links__link:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent, #c5a572);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-links__link,
+  .social-links__link img {
+    transition: none;
+  }
+}

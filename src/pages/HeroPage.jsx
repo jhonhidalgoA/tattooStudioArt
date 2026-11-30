@@ -9,6 +9,8 @@ import ContactPage from "./ContactPage";
 
 import Navbar from "../components/ui/navbar/Navbar";
 import Footer from "../components/ui/footer/Footer";
+import Button from "../components/ui/button/Button";
+import { buttonData } from "../components/data/buttonData";
 
 import "./HeroPage.css";
 
@@ -27,7 +29,6 @@ const slides = [
   },
 ];
 
-const cta = "Reservar cita";
 const INTERVAL = 7000;
 
 export default function Hero() {
@@ -76,9 +77,7 @@ export default function Hero() {
           <div className="hero__content" key={`content-${current}`}>
             {slide.eyebrow && <p className="hero__eyebrow">{slide.eyebrow}</p>}
             <h1 className="hero__title">{slide.title}</h1>
-            <a href="#reservar" className="btn btn--ghost hero__cta">
-              {cta}
-            </a>
+            <Button {...buttonData.hero} className="hero__cta" />
           </div>
 
           <div className="hero__media" key={`media-${current}`}>

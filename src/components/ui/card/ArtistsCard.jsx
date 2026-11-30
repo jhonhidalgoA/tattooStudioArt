@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+
+import SocialLinks from "../SocialLink/SocialLink";
+
 import "./ArtistsCard.css";
+
 
 export default function ArtistsCard({ artist }) {
   const number = String(artist.id).padStart(2, "0");
@@ -9,17 +13,11 @@ export default function ArtistsCard({ artist }) {
     <article className="artist-card">
       <div className="artist-card__img-wrapper">
         <img src={artist.image} alt={artist.name} />
-        <div className="artist-card__socials">
-          {Object.entries(artist.socials).map(([network, social]) => (
-            <a
-              key={network}
-              href={social.url}
-              aria-label={`${network} de ${artist.name}`}
-            >
-              <img src={social.icon} alt="" />
-            </a>
-          ))}
-        </div>
+        <SocialLinks
+          items={artist.socials}
+          ownerName={artist.name}
+          className="artist-card__socials"
+        />
       </div>
       <div className="artist-card__info">
         <div className="artist-card__text">

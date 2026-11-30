@@ -17,6 +17,10 @@
   padding-block: var(--section-y) 2.5rem;
 }
 
+.footer__buttom{
+  margin-top:60px;
+}
+
 /* Contacto */
 .footer__contact {
   display: grid;

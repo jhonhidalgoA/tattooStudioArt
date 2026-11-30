@@ -59,41 +59,90 @@
 }
 
 .footer-bottom__social {
-  gap: 1.2rem;
+  gap: 1.5rem;
 }
 
 .footer-bottom__social > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  font-style: italic;
+  font-style: normal;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #94a3b8;
 }
 
+/* Línea azul antes de "Síguenos" */
+.footer-bottom__social > span::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #3b82f6;
+  border-radius: 2px;
+}
+
+/* Barra continua con divisores */
 .footer-bottom__social-list {
-  gap: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 4px;
+  gap: 0;
+}
+
+.footer-bottom__social-divider {
+  width: 1px;
+  height: 24px;
+  background: #243049;
+  flex-shrink: 0;
 }
 
 .footer-bottom__social-link {
   display: flex;
   justify-content: center;
   align-items: center;
-  transition:
-    background 0.3s ease,
-    transform 0.3s ease;
+  width: 52px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
 }
 
 .footer-bottom__social-link img {
-  width: 68px;
-  height: 68px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
+  /* blanco, escrito con la misma lista de funciones que el azul para que la transición sea suave */
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%)
+    hue-rotate(0deg) brightness(100%) contrast(100%);
+  opacity: 0.85;
+  transition:
+    filter 0.25s ease,
+    opacity 0.25s ease;
 }
 
-.footer-bottom__social-link:hover {
-  transform: translateY(-3px);
+/* Al pasar el mouse solo cambia el color del icono */
+.footer-bottom__social-link:hover img,
+.footer-bottom__social-link:focus-visible img {
+  opacity: 1;
+  filter: brightness(0) saturate(100%) invert(47%) sepia(98%) saturate(1900%)
+    hue-rotate(205deg) brightness(101%) contrast(96%);
+}
+
+/* Solo para navegación con teclado; con el mouse no aparece */
+.footer-bottom__social-link:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
 }
 
 @media (max-width: 768px) {
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+    gap: 1rem;
   }
 
   .footer-bottom__copyright {
@@ -102,5 +151,10 @@
 
   .footer-bottom__social {
     flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .footer-bottom__social-link {
+    width: 46px;
   }
 }

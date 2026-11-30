@@ -1,6 +1,6 @@
-import Facebook from "../../assets/icons/facebook_profile.png";
-import Instagram from "../../assets/icons/instagram_profile.png";
-import Whatsapp from "../../assets/icons/whatsapp_profile.png";
+import Facebook from "../../assets/icons/facebook.png";
+import Instagram from "../../assets/icons/instagram.png";
+import Whatsapp from "../../assets/icons/whatsapp.png";
 
 import work1 from "../../assets/images/gallery/tattoo_gallery_10.jpg";
 import work2 from "../../assets/images/gallery/tattoo_gallery_10.jpg";

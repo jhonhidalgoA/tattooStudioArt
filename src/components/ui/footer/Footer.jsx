@@ -4,6 +4,8 @@ import { footerData } from "../../data/footerData";
 import { getImagesByGroup } from "../../data/imagesData";
 import FooterBottom from "../JAKvora/FooterBottom";
 import CardModal from "../../../components/ui/modal/Modal";
+import Button from "../../../components/ui/button/Button";
+import { buttonData } from "../../data/buttonData";
 import "./Footer.css";
 
 const footerGallery = getImagesByGroup("footer");
@@ -11,7 +13,6 @@ const footerGallery = getImagesByGroup("footer");
 export default function Footer() {
   const { contact, hours } = footerData;
   const [openIndex, setOpenIndex] = useState(null);
-  const cta = "Reservar cita";
 
   return (
     <footer className="footer">
@@ -83,9 +84,7 @@ export default function Footer() {
               ))}
             </ul>
             <div className="footer__buttom">
-              <a href="#reservar" className="btn btn--ghost hero__cta">
-                {cta}
-              </a>
+              <Button {...buttonData.hero} className="footer__cta" />
             </div>
           </div>
         </section>

@@ -1,10 +1,10 @@
+import SocialLinks from "../SocialLink/SocialLink.jsx";
+import Button from "../../../components/ui/button/Button.jsx";
+import { buttonData } from "../../data/buttonData.js";
+
 import "./ArtistsProfileCard.css";
 
-const socialLabels = {
-  facebook: "Facebook",
-  instagram: "Instagram",
-  whatsapp: "WhatsApp",
-};
+
 
 export default function ArtistsProfileCard({ artist }) {
   const {
@@ -43,34 +43,18 @@ export default function ArtistsProfileCard({ artist }) {
           )}
 
           <div className="artist__profile-actions">
-            <a href="/#contact" className="artist__profile-cta">
-              Agendar con {firstName}
-            </a>
+            <Button
+              {...buttonData.hero}
+              label={`Agendar con ${firstName}`}
+              href="/#contacto"
+              className="artist__profile-cta"
+            />
 
-            <ul
+            <SocialLinks
+              items={socials}
+              ownerName={name}
               className="artist__profile-socials"
-              aria-label={`Redes de ${name}`}
-            >
-              {Object.entries(socials).map(([key, { url, icon }]) => {
-                const isExternal = url.startsWith("http");
-
-                return (
-                  <li key={key}>
-                    <a
-                      href={url}
-                      className="artist__profile-social"
-                      aria-label={`${socialLabels[key] ?? key} de ${name}`}
-                      {...(isExternal && {
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                      })}
-                    >
-                      <img src={icon} alt="" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            />
           </div>
         </div>
         <aside className="artist__profile-side">
