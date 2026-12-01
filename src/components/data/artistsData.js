@@ -1,85 +1,31 @@
-import Facebook from "../../assets/icons/facebook.png";
-import Instagram from "../../assets/icons/instagram.png";
-import Whatsapp from "../../assets/icons/whatsapp.png";
-
-import work1 from "../../assets/images/gallery/tattoo_gallery_10.jpg";
-import work2 from "../../assets/images/gallery/tattoo_gallery_10.jpg";
-import work3 from "../../assets/images/gallery/tattoo_gallery_10.jpg";
-import work4 from "../../assets/images/gallery/tattoo_gallery_10.jpg";
-import work5 from "../../assets/images/gallery/tattoo_gallery_10.jpg";
-import work6 from "../../assets/images/gallery/tattoo_gallery_10.jpg";
-
 export const artistsData = [
   {
     id: 1,
-    slug: "sara-morgan",
-    name: "Sara Morgan",
-    role: "Geometría Sagrada",
-    profileRole: "Tattoo Artist · Artista del tatuaje",
-    link: "/artistas/sara-morgan",
-
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-
-    specialty: "Geometría sagrada",
-    styles: ["Línea fina", "Boceto", "Acuarela"],
+    slug: "sara-martinez",
+    name: "Sara Martínez",
+    role: "Acuarela",
+    profileRole: "Ilustración y color",
+    link: "/artistas/sara-martinez",    
+    image: "/public/images/artists/sara_01.png", 
+    avatar: "public/images/artists/sara_avatar.webp ", 
+    profileImages: [
+      { src: "/images/artists/sara_02.jpeg", alt: "Tatuaje de Sara Martínez" },
+      { src: "/images/artists/sara_03.png", alt: "Tatuaje de Sara Martínez" } 
+    ],
+    specialty: "Línea fina",
+    styles: ["Acuarela", "Línea fina"],
     availability: "Con cita previa",
 
-    socials: {
-      facebook: { url: "#", icon: Facebook },
-      instagram: { url: "#", icon: Instagram },
-      whatsapp: { url: "#", icon: Whatsapp },
-    },
-
-    intro:
-      "El arte siempre ha sido parte de su esencia. Para Sara, cada forma, cada línea y cada composición es una oportunidad para contar una historia.",
+   intro:
+      "El arte es su forma de expresión. Sara encuentra en cada diseño una oportunidad para crear piezas delicadas, llenas de sensibilidad, color y personalidad.",
 
     bio: [
-      "Su inspiración nace de la geometría sagrada, la música y la conexión entre el arte y la ciencia. Admiradora de Leonardo da Vinci, encuentra en sus estudios una filosofía que lleva a su trabajo: la belleza está en los detalles y el equilibrio se encuentra en cada forma.",
+      "Su inspiración nace de la ilustración, la naturaleza y las diferentes formas de expresión artística. En la línea fina encuentra la elegancia de los trazos delicados y la precisión de los pequeños detalles, mientras que la acuarela le permite explorar el color, las transparencias y las composiciones llenas de movimiento.",
 
-      "Su recorrido por diferentes disciplinas artísticas ha enriquecido su sensibilidad y su manera de crear. Hoy, esa exploración se transforma en tatuajes que combinan técnica, creatividad y expresión personal.",
+      "Su trabajo combina sensibilidad artística y cuidado por los detalles, creando tatuajes personalizados que buscan transmitir emociones y reflejar la esencia de cada persona. Para Sara, cada proyecto es una nueva oportunidad de transformar una idea en una pieza de arte sobre la piel.",
     ],
 
     quote: "Convertir la piel en un espacio donde el arte cobra vida.",
-
-    gallery: [
-      {
-        id: 1,
-        image: work1,
-        style: "Geometría",
-        alt: "Tatuaje estilo geometría de Sara Morgan",
-      },
-      {
-        id: 2,
-        image: work2,
-        style: "Línea fina",
-        alt: "Tatuaje estilo línea fina de Sara Morgan",
-      },
-      {
-        id: 3,
-        image: work3,
-        style: "Boceto",
-        alt: "Tatuaje estilo boceto de Sara Morgan",
-      },
-      {
-        id: 4,
-        image: work4,
-        style: "Boceto",
-        alt: "Tatuaje estilo boceto de Sara Morgan",
-      },
-      {
-        id: 5,
-        image: work5,
-        style: "Boceto",
-        alt: "Tatuaje estilo boceto de Sara Morgan",
-      },
-      {
-        id: 6,
-        image: work6,
-        style: "Boceto",
-        alt: "Tatuaje estilo boceto de Sara Morgan",
-      },
-    ],
   },
 
   {
@@ -97,12 +43,6 @@ export const artistsData = [
     styles: ["Blanco y negro", "Tradicional"],
     availability: "Con cita previa",
 
-    socials: {
-      facebook: { url: "#", icon: Facebook },
-      instagram: { url: "#", icon: Instagram },
-      whatsapp: { url: "#", icon: Whatsapp },
-    },
-
     intro:
       "El arte siempre ha sido parte de su esencia. Para Edwin, cada forma, cada línea y cada composición es una oportunidad para contar una historia.",
 
@@ -114,33 +54,12 @@ export const artistsData = [
 
     quote:
       "Transformar cada idea en una obra de arte que refleje la identidad de cada persona.",
-
-    gallery: [
-      {
-        id: 1,
-        image: work1,
-        style: "Realismo",
-        alt: "Tatuaje estilo realismo de Edwin Wood",
-      },
-      {
-        id: 2,
-        image: work2,
-        style: "Boceto",
-        alt: "Tatuaje estilo boceto de Edwin Wood",
-      },
-      {
-        id: 3,
-        image: work3,
-        style: "Tradicional",
-        alt: "Tatuaje estilo tradicional de Edwin Wood",
-      },
-    ],
   },
 
   {
     id: 3,
-    slug: "susy-smith",
-    name: "Susy Smith",
+    slug: "andrea-torres",
+    name: "Andrea Torres",
     role: "Tattoo Master",
     profileRole: "Tattoo Artist · Artista del tatuaje",
     link: "/artistas/susy-smith",
@@ -151,12 +70,6 @@ export const artistsData = [
     specialty: "Acuarela",
     styles: ["Color", "Línea fina"],
     availability: "Con cita previa",
-
-    socials: {
-      facebook: { url: "#", icon: Facebook },
-      instagram: { url: "#", icon: Instagram },
-      whatsapp: { url: "#", icon: Whatsapp },
-    },
 
     intro:
       "El arte siempre ha sido parte de su esencia. Para Susy, cada forma, cada línea y cada composición es una oportunidad para contar una historia.",
@@ -169,26 +82,5 @@ export const artistsData = [
 
     quote:
       "Convertir cada diseño en una expresión artística que acompañe tu historia.",
-
-    gallery: [
-      {
-        id: 1,
-        image: work1,
-        style: "Acuarela",
-        alt: "Tatuaje estilo acuarela de Susy Smith",
-      },
-      {
-        id: 2,
-        image: work2,
-        style: "Línea fina",
-        alt: "Tatuaje estilo línea fina de Susy Smith",
-      },
-      {
-        id: 3,
-        image: work3,
-        style: "Tradicional",
-        alt: "Tatuaje estilo tradicional de Susy Smith",
-      },
-    ],
   },
 ];

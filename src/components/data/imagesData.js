@@ -4,7 +4,11 @@ const resolveArtist = (slug) => {
   const artist = artistsData.find((item) => item.slug === slug);
   if (!artist) return undefined;
 
-  return { name: artist.name, href: artist.link, photo: artist.image };
+  return {
+    name: artist.name,
+    href: artist.link,
+    photo: artist.avatar ?? artist.image,
+  };
 };
 
 const withArtist = (image) =>
@@ -13,13 +17,12 @@ const withArtist = (image) =>
     : image;
 
 export const imagesData = [
-  
   {
     id: 1,
     src: "/images/hero/tattoo_01.jpg",
     alt: "Tatuaje realista de un lobo con cadenas y detalles de alto contraste en el pecho",
     title: "Instinto Salvaje",
-    category: "realism",
+    category: "realismo",
     groups: ["gallery"],
     description:
       "Un retrato imponente de un lobo que combina sombras profundas, texturas detalladas y un nivel de realismo que transmite fuerza y carácter.",
@@ -30,11 +33,11 @@ export const imagesData = [
     src: "/images/hero/tattoo_02.png",
     alt: "Tatuaje estilo boceto de una brújula con líneas geométricas y trazos de dibujo técnico",
     title: "Rumbo Propio",
-    category: "sketch",
+    category: "Línea fina",
     groups: ["gallery"],
     description:
       "Una composición geométrica inspirada en la exploración y el movimiento, creada mediante trazos espontáneos, líneas superpuestas y detalles de boceto.",
-    artistSlug: "sara-morgan",
+    artistSlug: "sara-martinez",
   },
   {
     id: 3,
@@ -56,7 +59,7 @@ export const imagesData = [
     groups: ["gallery", "tatuajes"],
     description:
       "Un elefante lleno de personalidad, acompañado de pinceladas libres y fusiones de color que crean una apariencia artística inspirada en la pintura en acuarela.",
-    artistSlug: "susy-smith",
+    artistSlug: "sara-martinez",
   },
 
   /* footer */
@@ -69,7 +72,7 @@ export const imagesData = [
     groups: ["footer", "gallery"],
     description:
       "Dos golondrinas y flores rojas se encuentran con formas geométricas y puntillismo, en una composición que une tradición y diseño contemporáneo.",
-    artistSlug: "sara-morgan",
+    artistSlug: "sara-martinez",
   },
   {
     id: 6,
@@ -91,7 +94,7 @@ export const imagesData = [
     groups: ["footer"],
     description:
       "Líneas finas y delicadas que imitan un encaje, pensadas para acompañar la forma de la zona lumbar con elegancia y discreción.",
-    artistSlug: "sara-morgan",
+    artistSlug: "sara-martinez",
   },
   {
     id: 8,
@@ -113,7 +116,7 @@ export const imagesData = [
     groups: ["footer", "gallery"],
     description:
       "Trazos mínimos y precisos que dibujan una flor con delicadeza, para quien busca un tatuaje discreto y atemporal.",
-    artistSlug: "susy-smith",
+    artistSlug: "sara-martinez",
   },
   {
     id: 10,
@@ -247,7 +250,7 @@ export const imagesData = [
     artistSlug: "sara-morgan",
   },
 
-   {
+  {
     id: 24,
     src: "/images/gallery/tattoo_01.jpg",
     alt: "Diseño de tatuaje botánico de líneas finas sobre la mano",
@@ -258,8 +261,6 @@ export const imagesData = [
       "Composición botánica de trazos delicados y detalles minimalistas que evocan la belleza de la naturaleza.",
     artistSlug: "sara-morgan",
   },
-   
-  
 ];
 
 export const getImage = (id) =>
@@ -281,6 +282,9 @@ export const getImagesByCategory = (category, group = null) => {
 
   const normalizedCategory = category.trim().toLowerCase();
   return base.filter(
-    (item) => item.category?.trim().toLowerCase() === normalizedCategory
+    (item) => item.category?.trim().toLowerCase() === normalizedCategory,
   );
 };
+
+export const getImagesByArtist = (artistSlug) =>
+  imagesData.filter((image) => image.artistSlug === artistSlug).map(withArtist);

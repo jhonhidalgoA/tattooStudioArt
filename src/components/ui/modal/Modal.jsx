@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 import "./Modal.css";
 
+import Button from "../../../components/ui/button/Button.jsx";
+import { buttonData } from "../../data/buttonData.js";
+
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-// Pendiente: destino del botón (formulario de contacto o WhatsApp)
-const BOOKING_LINK = "#";
 
 export default function CardModal({
   items = [],
@@ -269,12 +269,7 @@ export default function CardModal({
                 <div className="card-modal__artist">{artistContent}</div>
               ))}
 
-            <a
-              href={BOOKING_LINK}
-              className="btn btn--primary card-modal__cta"
-            >
-              Quiero algo así
-            </a>
+            <Button {...buttonData.modalCta} className="card-modal__cta" />
 
             {tags.length > 0 && (
               <ul className="card-modal__tags">

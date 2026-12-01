@@ -287,8 +287,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 132px;
-  height: 132px;
+  width: clamp(140px, 22vh, 190px); 
+  height: clamp(140px, 22vh, 190px);
   overflow: hidden;
   border: var(--border-width) solid var(--border-strong);
   border-radius: 50%;
@@ -318,9 +318,27 @@
   color: var(--accent-hover);
 }
 
-/* Botón de contacto */
-.card-modal__cta {
+/* Botón de contacto: contorno dorado y, al pasar el mouse, relleno dorado */
+.card-modal .card-modal__cta {
   width: 100%;
+  min-height: 48px; /* nuevo */
+  border: var(--border-width) solid var(--accent); /* nuevo */
+  border-radius: var(--radius-sm); /* nuevo */
+  font-size: var(--text-xs); /* nuevo */
+  font-weight: var(--weight-semibold); /* nuevo */
+  letter-spacing: 0.16em; /* nuevo */
+  color: var(--text); /* nuevo */
+  transition:
+    background var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out); /* nuevo */
+}
+
+.card-modal .card-modal__cta:hover,
+.card-modal .card-modal__cta:focus-visible {
+  background: var(--accent); /* nuevo */
+  color: var(--on-accent); /* nuevo */
+  box-shadow: var(--shadow-accent); /* nuevo */
 }
 
 /* Etiquetas */
@@ -426,7 +444,8 @@
   .card-modal__zoom,
   .card-modal__thumb,
   .card-modal__avatar,
-  .card-modal__artist-name {
-    transition: none;
+  .card-modal__artist-name,
+  .card-modal .card-modal__cta {
+    transition: none; /* nuevo: el botón también respeta reduced-motion */
   }
 }

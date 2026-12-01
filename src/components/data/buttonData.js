@@ -1,4 +1,4 @@
-// Variantes disponibles: "link" | "outline" | "solid"
+
 export const buttonData = {
   // Botón de la cabecera de Galería
   gallery: {
@@ -28,6 +28,12 @@ export const buttonData = {
     label: "Reservar cita",
     variant: "solid",
     type: "submit",
+    fullWidth: true,
+  },
+    modalCta: {
+    label: "Quiero algo así",
+    vvariant: "outline",
+    href: "#", 
     fullWidth: true,
   },
 };

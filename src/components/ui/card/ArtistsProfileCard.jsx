@@ -1,6 +1,7 @@
 import SocialLinks from "../SocialLink/SocialLink.jsx";
 import Button from "../../../components/ui/button/Button.jsx";
 import { buttonData } from "../../data/buttonData.js";
+import { getImagesByArtist } from "../../data/imagesData.js";
 
 import "./ArtistsProfileCard.css";
 
@@ -9,13 +10,15 @@ import "./ArtistsProfileCard.css";
 export default function ArtistsProfileCard({ artist }) {
   const {
     id,
+    slug,
     name,
     profileRole,
     image,
+    profileImages = [],
     specialty,
     styles = [],
     availability,
-    socials = {},
+    socials,
     intro,
     bio = [],
     quote,
@@ -24,6 +27,17 @@ export default function ArtistsProfileCard({ artist }) {
   const firstName = name.split(" ")[0];
   const [roleEn, roleEs] = profileRole.split(" · ");
   const number = String(id).padStart(2, "0");
+
+  const customPhotos = profileImages.map((photo, index) => ({
+    id: `profile-${index}`,
+    src: photo.src,
+    alt: photo.alt,
+  }));
+
+  
+  const mosaicPhotos = [...customPhotos, ...getImagesByArtist(slug)].slice(0, 3);
+  const hasMosaic = mosaicPhotos.length === 3;
+  const [mainPhoto, ...sidePhotos] = mosaicPhotos;
 
   return (
     <section className="artist__profile" aria-label={`Perfil de ${name}`}>
@@ -59,11 +73,30 @@ export default function ArtistsProfileCard({ artist }) {
         </div>
         <aside className="artist__profile-side">
           <div className="artist__profile-photo-frame">
-            <img
-              src={image}
-              alt={`Retrato de ${name}`}
-              className="artist__profile-photo"
-            />
+            {hasMosaic ? (
+              <div className="artist__profile-mosaic">
+                <img
+                  src={mainPhoto.src}
+                  alt={mainPhoto.alt}
+                  className="artist__profile-photo artist__profile-photo--main"
+                />
+                {sidePhotos.map((photo) => (
+                  <img
+                    key={photo.id}
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="artist__profile-photo"
+                  />
+                ))}
+              </div>
+            ) : (
+              <img
+                src={image}
+                alt={`Retrato de ${name}`}
+                className="artist__profile-photo"
+              />
+            )}
           </div>
         </aside>
       </div>

@@ -1,5 +1,9 @@
 import "./SocialLink.css";
 
+import Facebook from "../../../assets/icons/facebook.png"; 
+import Instagram from "../../../assets/icons/instagram.png";
+import Whatsapp from "../../../assets/icons/whatsapp.png"; 
+
 const socialLabels = {
   facebook: "Facebook",
   instagram: "Instagram",
@@ -7,10 +11,16 @@ const socialLabels = {
 };
 
 
+const defaultSocials = {
+  facebook: { url: "#", icon: Facebook },
+  instagram: { url: "#", icon: Instagram },
+  whatsapp: { url: "#", icon: Whatsapp },
+};
+
 export default function SocialLinks({
-  items,
+  items = defaultSocials, 
   ownerName = "",
-  variant = "default", // "default" | "capsule"
+  variant = "default", 
   className = "",
 }) {
   const entries = Array.isArray(items)
