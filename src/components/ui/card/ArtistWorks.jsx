@@ -1,10 +1,12 @@
+import { useState } from "react";
 import Title from "../title/Title";
+import CardModal from "../modal/Modal";
 import { getImagesByArtist } from "../../data/imagesData";
 import "./ArtistWorks.css";
 
 export default function ArtistWorks({ artist }) {
- 
   const gallery = getImagesByArtist(artist.slug);
+  const [openIndex, setOpenIndex] = useState(null);
 
   if (gallery.length === 0) return null;
 
@@ -15,12 +17,23 @@ export default function ArtistWorks({ artist }) {
       </header>
 
       <ul className="artist__works-grid">
-        {gallery.map((work) => (
+        {gallery.map((work, index) => (
           <li key={work.id} className="artist__works-item">
-            <figure className="artist__works-figure">
+            <figure
+              className="artist__works-figure"
+              onClick={() => setOpenIndex(index)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setOpenIndex(index);
+                }
+              }}
+            >
               <div className="artist__works-frame">
                 <img
-                  src={work.src} 
+                  src={work.src}
                   alt={work.alt}
                   loading="lazy"
                   className="artist__works-image"
@@ -30,6 +43,13 @@ export default function ArtistWorks({ artist }) {
           </li>
         ))}
       </ul>
+
+      <CardModal
+        items={gallery}
+        index={openIndex}
+        onClose={() => setOpenIndex(null)}
+        onChange={setOpenIndex}
+      />
     </section>
   );
 }

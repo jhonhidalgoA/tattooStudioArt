@@ -1,14 +1,21 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import "./TattooFilters.css";
 
 export default function TattooFilters({ currentFilter, setFilter }) {
   const categories = [
     { id: "all", label: "Todos" },
     { id: "realism", label: "Realismo" },
-    { id: "sketch", label: "Boceto" },
+    { id: "line", label: "Línea Fina" },
     { id: "traditional", label: "Tradicional" },
     { id: "tribal", label: "Tribal" },
-    { id: "watercolor", label: "Acuarela" }, 
+    { id: "watercolor", label: "Acuarela" },
+    { id: "coverUp", label: "Recubrimientos" },
   ];
 
   const containerRef = useRef(null);
@@ -23,18 +30,15 @@ export default function TattooFilters({ currentFilter, setFilter }) {
     setIndicator({ left: btn.offsetLeft, width: btn.offsetWidth });
   }, [currentFilter]);
 
-  // Posiciona la línea antes de pintar
   useLayoutEffect(() => {
     updateIndicator();
-  }, [updateIndicator]); // antes: [currentFilter]
+  }, [updateIndicator]);
 
-  // Activa la animación solo después de la primera posición
   useEffect(() => {
     const id = requestAnimationFrame(() => setAnimate(true));
     return () => cancelAnimationFrame(id);
   }, []);
 
-  // Reajusta si cambia el tamaño de pantalla o se cargan las fuentes
   useEffect(() => {
     window.addEventListener("resize", updateIndicator);
     document.fonts?.ready.then(updateIndicator);
@@ -43,7 +47,7 @@ export default function TattooFilters({ currentFilter, setFilter }) {
 
   const handleClick = (id) => {
     setFilter(id);
-    // En móvil, centra el filtro elegido dentro de la fila con scroll
+
     const container = containerRef.current;
     const btn = btnRefs.current[id];
     if (container && btn) {

@@ -16,11 +16,35 @@ import { buttonData } from "../../data/buttonData.js";
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const CATEGORY_LABELS_ES = {
+  all: "Todos",
+  realism: "Realismo",
+  realismo: "Realismo",
+  line: "Línea Fina",
+  "line-art": "Línea Fina",
+  traditional: "Tradicional",
+  tribal: "Tribal",
+  watercolor: "Acuarela",
+  acuarela: "Acuarela",
+  coverUp: "Recubrimientos",
+  "cover-up": "Recubrimientos",
+  recubrimientos: "Recubrimientos",
+};
+
+function formatCategoryEs(category) {
+  if (!category) return "";
+  const key = String(category).trim();
+  const mapped =
+    CATEGORY_LABELS_ES[key] ?? CATEGORY_LABELS_ES[key.toLowerCase()];
+  return (mapped ?? key).toUpperCase();
+}
+
 export default function CardModal({
   items = [],
   index,
   onClose,
   onChange,
+  artist: fallbackArtist,
   note = "Cada diseño es una creación única, esta imagen es solo una referencia de inspiración.",
 }) {
   const dialogRef = useRef(null);
@@ -92,7 +116,42 @@ export default function CardModal({
 
   const formattedIndex = String(index + 1).padStart(2, "0");
   const formattedTotal = String(total).padStart(2, "0");
-  const { artist, tags = [] } = current;
+  const { tags = [] } = current;
+
+  const rawArtist = current.artist ?? fallbackArtist;
+  const resolvedArtist =
+    typeof rawArtist === "string"
+      ? {
+          name: rawArtist,
+          photo: current.avatar || current.artistAvatar || "",
+          href: current.artistSlug ? `/artistas/${current.artistSlug}` : "",
+        }
+      : rawArtist
+        ? {
+            ...rawArtist,
+            name: rawArtist.name || current.artistName || "",
+            photo:
+              rawArtist.photo ||
+              rawArtist.avatar ||
+              current.avatar ||
+              current.artistAvatar ||
+              rawArtist.image ||
+              "",
+            href:
+              rawArtist.href ||
+              (rawArtist.slug
+                ? `/artistas/${rawArtist.slug}`
+                : current.artistSlug
+                  ? `/artistas/${current.artistSlug}`
+                  : ""),
+          }
+        : current.artistName || current.avatar || current.artistAvatar
+          ? {
+              name: current.artistName || "",
+              photo: current.avatar || current.artistAvatar || "",
+              href: current.artistSlug ? `/artistas/${current.artistSlug}` : "",
+            }
+          : null;
 
   const handleZoomMove = (event) => {
     if (!isZoomed) return;
@@ -120,12 +179,16 @@ export default function CardModal({
     ? { "aria-labelledby": "card-modal-title" }
     : { "aria-label": current.alt || "Detalle de la obra" };
 
-  const artistContent = artist && (
+  const artistContent = resolvedArtist && (
     <>
       <span className="card-modal__avatar" aria-hidden="true">
-        {artist.photo ? <img src={artist.photo} alt="" /> : <User size={24} />}
+        {resolvedArtist.photo ? (
+          <img src={resolvedArtist.photo} alt="" />
+        ) : (
+          <User size={24} />
+        )}
       </span>
-      <span className="card-modal__artist-name">{artist.name}</span>
+      <span className="card-modal__artist-name">{resolvedArtist.name}</span>
     </>
   );
 
@@ -240,7 +303,7 @@ export default function CardModal({
               {current.category && (
                 <>
                   <span className="card-modal__tag-line" aria-hidden="true" />
-                  <span>{current.category}</span>
+                  <span>{formatCategoryEs(current.category)}</span>
                 </>
               )}
             </p>
@@ -255,12 +318,12 @@ export default function CardModal({
               <p className="card-modal__description">{current.description}</p>
             )}
 
-            {artist &&
-              (artist.href ? (
+            {resolvedArtist &&
+              (resolvedArtist.href ? (
                 <Link
-                  to={artist.href}
+                  to={resolvedArtist.href}
                   className="card-modal__artist card-modal__artist--link"
-                  aria-label={`Ver perfil de ${artist.name}`}
+                  aria-label={`Ver perfil de ${resolvedArtist.name}`}
                   onClick={onClose}
                 >
                   {artistContent}

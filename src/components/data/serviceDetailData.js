@@ -6,8 +6,8 @@ import piercingHero from "../../assets/images/piercing/piercing_02.jpg";
 import piercingDetail from "../../assets/images/piercing/piercing_05.webp";
 import piercingProcess from "../../assets/images/piercing/piercing_04.jpg";
 
-import designHero from "../../assets/images/design/design_04.jpg";
-import designProcess from "../../assets/images/design/design_02.jpg";
+import designHero from "/public/images/gallery/design_01.jpg";
+import designProcess from "/public/images/gallery/design_02.jpg";
 
 export const serviceDetailData = {
   

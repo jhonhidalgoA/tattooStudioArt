@@ -5,8 +5,6 @@ import { getImagesByArtist } from "../../data/imagesData.js";
 
 import "./ArtistsProfileCard.css";
 
-
-
 export default function ArtistsProfileCard({ artist }) {
   const {
     id,
@@ -34,8 +32,18 @@ export default function ArtistsProfileCard({ artist }) {
     alt: photo.alt,
   }));
 
-  
-  const mosaicPhotos = [...customPhotos, ...getImagesByArtist(slug)].slice(0, 3);
+  const fallbackMainPhoto = image
+    ? [{ id: "main-image", src: image, alt: `Retrato de ${name}` }]
+    : [];
+
+  const mosaicPhotos = [
+    ...customPhotos,
+    ...getImagesByArtist(slug),
+    ...fallbackMainPhoto,
+  ]
+    .filter((photo, idx, arr) => photo.src && arr.findIndex((p) => p.src === photo.src) === idx)
+    .slice(0, 3);
+
   const hasMosaic = mosaicPhotos.length === 3;
   const [mainPhoto, ...sidePhotos] = mosaicPhotos;
 
@@ -71,6 +79,7 @@ export default function ArtistsProfileCard({ artist }) {
             />
           </div>
         </div>
+
         <aside className="artist__profile-side">
           <div className="artist__profile-photo-frame">
             {hasMosaic ? (
@@ -100,6 +109,7 @@ export default function ArtistsProfileCard({ artist }) {
           </div>
         </aside>
       </div>
+
       <dl className="artist__profile-facts">
         <div className="artist__profile-fact">
           <dt>Especialidad</dt>
@@ -120,6 +130,7 @@ export default function ArtistsProfileCard({ artist }) {
           <dd>{availability}</dd>
         </div>
       </dl>
+
       <div className="artist__profile-story">
         <div className="artist__profile-story-head">
           <p className="artist__profile-story-kicker">
