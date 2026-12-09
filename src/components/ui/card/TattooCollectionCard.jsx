@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+
+import { Maximize2 } from "lucide-react";
+
 import "./TattooCollectionCard.css";
 
 export default function TattooCollectionCard({ tattoo, onSelect }) {
@@ -24,6 +27,9 @@ export default function TattooCollectionCard({ tattoo, onSelect }) {
           className="tattoo-card__image"
           loading="lazy"
         />
+        <span className="tattoo-card__zoom" aria-hidden="true">
+          <Maximize2 size={18} />
+        </span>
       </Link>
     </article>
   );

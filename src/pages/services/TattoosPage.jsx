@@ -1,12 +1,13 @@
 import { useState } from "react";
 
 import { Link } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { Plus, Maximize2 } from "lucide-react";
 
 import { serviceDetailData } from "../../components/data/serviceDetailData";
 import { servicesData } from "../../components/data/servicesData";
 import { footerData } from "../../components/data/footerData";
-import { galleryData } from "../../components/data/galleryData";
+
+import { getImages } from "../../components/data/imagesData";
 
 import Navbar from "../../components/ui/navbar/Navbar";
 import Footer from "../../components/ui/footer/Footer";
@@ -35,7 +36,7 @@ export default function TattoosPage() {
   }
 
   const number = String(base?.id ?? 1).padStart(2, "0");
-  const workItems = service.gallery ?? galleryData;
+  const workItems = service.gallery ?? getImages([2, 44, 54, 55]);
 
   const handleWorkKeyDown = (event, index) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -227,6 +228,12 @@ export default function TattoosPage() {
                   onKeyDown={(e) => handleWorkKeyDown(e, index)}
                 >
                   <img src={item.src} alt={item.alt || item.title || ""} />
+                  <span
+                    className="service-detail__work-zoom"
+                    aria-hidden="true"
+                  >
+                    <Maximize2 size={18} />
+                  </span>                  
                 </figure>
               ))}
             </div>

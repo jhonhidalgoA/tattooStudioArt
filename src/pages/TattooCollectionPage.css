@@ -51,47 +51,7 @@
   .tattooPage__grid .tattoo-card:nth-child(18n + 9) { grid-column: 3 / 5; grid-row: span 1; }
   .tattooPage__grid .tattoo-card:nth-child(18n + 10) { grid-column: 2 / 3; grid-row: span 1; }
   .tattooPage__grid .tattoo-card:nth-child(18n + 11) { grid-column: 3 / 4; grid-row: span 1; }
-  .tattooPage__grid .tattoo-card:nth-child(18n + 12) { grid-column: 4 / 5; grid-row: span 1; }
-
-  /* =========================================================
-     BLOQUE 3 (Fotos 13 a 18): Tribal ancho izq + Catrina centro + Serpiente vertical der
-     (Basado en tu nueva imagen de referencia)
-     ========================================================= */
-  /* Foto 13: Tribal ancho arriba a la izquierda (ocupa columnas 1 y 2) */
-  .tattooPage__grid .tattoo-card:nth-child(18n + 13) {
-    grid-column: 1 / 3;
-    grid-row: span 1;
-  }
-
-  /* Foto 14: Catrina grande y alta en el centro (ocupa columna 2, filas 1 y 2) */
-  .tattooPage__grid .tattoo-card:nth-child(18n + 14) {
-    grid-column: 2 / 3;
-    grid-row: span 2;
-  }
-
-  /* Foto 15: Brújula arriba en la columna 3 */
-  .tattooPage__grid .tattoo-card:nth-child(18n + 15) {
-    grid-column: 3 / 4;
-    grid-row: span 1;
-  }
-
-  /* Foto 16: Colibrí abajo a la izquierda (bajo el tribal) */
-  .tattooPage__grid .tattoo-card:nth-child(18n + 16) {
-    grid-column: 1 / 2;
-    grid-row: span 1;
-  }
-
-  /* Foto 17: Pez Koi debajo de la brújula */
-  .tattooPage__grid .tattoo-card:nth-child(18n + 17) {
-    grid-column: 3 / 4;
-    grid-row: span 1;
-  }
-
-  /* Foto 18: Serpiente vertical alta a la extrema derecha (columna 4, ocupa 2 filas)[cite: 11] */
-  .tattooPage__grid .tattoo-card:nth-child(18n + 18) {
-    grid-column: 4 / 5;
-    grid-row: span 2;
-  }
+  .tattooPage__grid .tattoo-card:nth-child(18n + 12) { grid-column: 4 / 5; grid-row: span 1; }  
   
 }
 

@@ -23,7 +23,7 @@ export default function TattooFilters({ currentFilter, setFilter }) {
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
   const [animate, setAnimate] = useState(false);
 
-  // nuevo: envuelta en useCallback
+  
   const updateIndicator = useCallback(() => {
     const btn = btnRefs.current[currentFilter];
     if (!btn) return;

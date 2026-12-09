@@ -6,7 +6,7 @@ export const artistsData = [
     role: "Acuarela",
     profileRole: "Ilustración y color",
     link: "/artistas/sara-martinez",
-    image: "/public/images/artists/sara_01.png",
+    image: "/images/artists/sara_01.png",
     avatar: "/images/artists/sara_avatar.webp ",
     profileImages: [
       { src: "/images/artists/sara_02.jpeg", alt: "Tatuaje de Sara Martínez" },
@@ -32,7 +32,7 @@ export const artistsData = [
     role: "Tattoo Master",
     profileRole: "Artista del tatuaje",
     link: "/artistas/edwin-morales",
-    image: "/public/images/artists/edwin_01.webp",
+    image: "/images/artists/edwin_01.webp",
     avatar: "/images/artists/edwin_01.webp ",
     profileImages: [
       { src: "/images/artists/edwin_02.webp", alt: "Tatuaje de Edwin Morales" },

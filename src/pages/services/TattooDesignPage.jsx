@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Maximize2 } from "lucide-react";
 
 import { serviceDetailData } from "../../components/data/serviceDetailData";
 import { servicesData } from "../../components/data/servicesData";
@@ -11,7 +11,7 @@ import Footer from "../../components/ui/footer/Footer";
 import ServiceSectionTitle from "../../components/ui/title/ServiceSectionTitle";
 import Modal from "../../components/ui/modal/Modal";
 
-import "./TattooCoverUpPage.css";
+import "./TattooDesignPage.css";
 
 const BOOKING_LINK = `tel:${footerData.contact.phoneHref}`;
 
@@ -219,6 +219,12 @@ export default function TattooDesignPage() {
                   onKeyDown={(e) => handleWorkKeyDown(e, index)}
                 >
                   <img src={item.src} alt={item.alt || item.title || ""} />
+                  <span
+                    className="service-detail__work-zoom"
+                    aria-hidden="true"
+                  >
+                    <Maximize2 size={18} />
+                  </span>
                 </figure>
               ))}
             </div>

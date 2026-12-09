@@ -55,6 +55,7 @@ export default function ArtistsProfileCard({ artist }) {
             <span>{number}</span>
             <span className="artist__profile-line" aria-hidden="true" />
             <span>{roleEn}</span>
+            <h1></h1>
           </p>
 
           <h1 className="artist__profile-name">{name}</h1>

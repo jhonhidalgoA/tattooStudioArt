@@ -22,16 +22,31 @@
   transition: transform var(--duration-slow, 0.5s) var(--ease-out, ease);
 }
 
-.tattoo-card__overlay {
+/* Botón redondo de ampliar */
+.tattoo-card__zoom {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 1.5rem;
-  background: rgba(0, 0, 0, 0.35);
-  transition: background var(--duration-base, 0.3s) ease;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(4px);
+  color: var(--accent);
+  transition:
+    background var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.tattoo-card:hover .tattoo-card__zoom {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: scale(1.1);
 }
 
 .tattoo-card__overlay span {

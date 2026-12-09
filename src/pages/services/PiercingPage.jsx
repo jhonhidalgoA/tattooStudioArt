@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Maximize2 } from "lucide-react";
 
 import { serviceDetailData } from "../../components/data/serviceDetailData";
 import { servicesData } from "../../components/data/servicesData";
-import { galleryData } from "../../components/data/galleryData";
+import { getImagesByCategory } from "../../components/data/imagesData";
 import { footerData } from "../../components/data/footerData";
 
 import Navbar from "../../components/ui/navbar/Navbar";
@@ -25,7 +25,7 @@ export default function PiercingPage() {
 
   const base = servicesData.find((item) => item.link === "/services/piercing");
   const number = String(base?.id ?? 2).padStart(2, "0");
-  const workItems = service.gallery ?? galleryData;
+  const workItems = service.gallery ?? getImagesByCategory("piercing");
 
   const handleWorkKeyDown = (event, index) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -212,6 +212,12 @@ export default function PiercingPage() {
                   onKeyDown={(e) => handleWorkKeyDown(e, index)}
                 >
                   <img src={item.src} alt={item.alt || item.title || ""} />
+                   <span
+                    className="service-detail__work-zoom"
+                    aria-hidden="true"
+                  >
+                    <Maximize2 size={18} />
+                  </span>
                 </figure>
               ))}
             </div>

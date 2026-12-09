@@ -78,21 +78,23 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  opacity: 0;
-  transform: translateY(8px);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  backdrop-filter: blur(4px);
   transition:
-    opacity var(--duration-slow) var(--ease-out),
+    background var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out),
     transform var(--duration-slow) var(--ease-out);
 }
 
 .gallery-card:hover .gallery-card__zoom {
-  opacity: 1;
-  transform: translateY(0);
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: scale(1.1);
 }
 
 

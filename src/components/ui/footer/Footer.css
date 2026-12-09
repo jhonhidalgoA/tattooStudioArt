@@ -135,13 +135,15 @@
   place-items: center;
   width: 32px;
   height: 32px;
+  border: 1px solid var(--accent);
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  opacity: 0;
-  transform: translateY(6px);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(4px);
+  color: var(--accent);
+  pointer-events: none;
   transition:
-    opacity var(--duration-slow) var(--ease-out),
+    background var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out),
     transform var(--duration-slow) var(--ease-out);
 }
 
@@ -163,8 +165,9 @@
 
 .footer__thumb:hover .footer__thumb-zoom,
 .footer__thumb:focus-visible .footer__thumb-zoom {
-  opacity: 1;
-  transform: translateY(0);
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: scale(1.1);
 }
 
 /* Horarios */

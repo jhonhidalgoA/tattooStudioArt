@@ -1,6 +1,7 @@
 .hero {
   padding-top: 0;
   overflow: hidden;
+  
 }
 
 .hero__inner {
@@ -22,13 +23,12 @@
   object-fit: contain;
   margin-left: 80px;
   transform: translate(var(--shift-x, 0), var(--shift-y, 0));
-  filter: saturate(0.9) brightness(0.96);
-  /* El borde inferior se disuelve en el fondo en lugar del corte seco */
+  filter: saturate(0.9) brightness(0.96); 
   -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
 }
 
-/* Ajuste por slide: alinea la posición de la figura (afinar a ojo) */
+
 .hero__image--1 {
   --shift-x: 0;
   --shift-y: 0;

@@ -4,8 +4,19 @@ import CardModal from "../modal/Modal";
 import { getImagesByArtist } from "../../data/imagesData";
 import "./ArtistWorks.css";
 
+const MAX_ARTIST_WORKS = 12;
+
 export default function ArtistWorks({ artist }) {
-  const gallery = getImagesByArtist(artist.slug);
+  const gallery = getImagesByArtist(artist.slug)
+    .slice(0, MAX_ARTIST_WORKS)
+    .map((item) => ({
+      ...item,
+      avatar: item.avatar || artist.avatar,
+      artistAvatar: item.artistAvatar || artist.avatar,
+      artistName: item.artistName || artist.name,
+      artist: item.artist || artist.name,
+    }));
+
   const [openIndex, setOpenIndex] = useState(null);
 
   if (gallery.length === 0) return null;

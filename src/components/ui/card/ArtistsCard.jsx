@@ -5,10 +5,7 @@ import SocialLinks from "../SocialLink/SocialLink";
 
 import "./ArtistsCard.css";
 
-
 export default function ArtistsCard({ artist }) {
-  const number = String(artist.id).padStart(2, "0");
-
   return (
     <article className="artist-card">
       <div className="artist-card__img-wrapper">
@@ -21,11 +18,6 @@ export default function ArtistsCard({ artist }) {
       </div>
       <div className="artist-card__info">
         <div className="artist-card__text">
-          <p className="artist-card__tag">
-            <span>{number}</span>
-            <span className="artist-card__tag-line" aria-hidden="true"></span>
-            <span>{artist.role}</span>
-          </p>
           <h3 className="artist-card__name">
             {artist.link ? (
               <Link to={artist.link} className="artist-card__link">
@@ -35,6 +27,9 @@ export default function ArtistsCard({ artist }) {
               artist.name
             )}
           </h3>
+          <p className="artist-card__tag">
+            <span>{artist.role}</span>
+          </p>
         </div>
         {artist.link && (
           <span className="artist-card__profile" aria-hidden="true">

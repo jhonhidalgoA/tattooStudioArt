@@ -1,23 +1,19 @@
-import tattooHero from "../../assets/images/gallery/tattoo_30.jpg";
-import tattooProcess from "../../assets/images/gallery/tattoo_gallery_23.jpg";
-import tattooDetail from "../../assets/images/gallery/tattoo_gallery_25.jpg";
+import {
+  getImagesByGroup,
+  getImagesByCategory,
+} from "./imagesData";
 
-import piercingHero from "../../assets/images/piercing/piercing_02.jpg";
-import piercingDetail from "../../assets/images/piercing/piercing_05.webp";
-import piercingProcess from "../../assets/images/piercing/piercing_04.jpg";
-
-import designHero from "/public/images/gallery/design_01.jpg";
-import designProcess from "/public/images/gallery/design_02.jpg";
+const toSrcs = (items = []) => items.map((item) => item.src).filter(Boolean);
 
 export const serviceDetailData = {
-  
   tattoos: {
     category: "Servicio especializado",
     title: "Tatuajes",
     hook: "Tu esencia, convertida en arte.",
     description:
       "Creamos tatuajes personalizados que transforman tus ideas en obras de arte sobre la piel, combinando creatividad, precisión y técnica para dar vida a diseños que reflejan tu identidad.",
-    images: [tattooHero, tattooProcess, tattooDetail],
+    images: toSrcs(getImagesByGroup("tatuajes").slice(0, 3)),
+    gallery: getImagesByGroup("gallery").slice(0, 4),
     cta: "Reservar cita",
 
     quickFacts: [
@@ -61,6 +57,7 @@ export const serviceDetailData = {
         "No te rasques ni arranques las costras.",
       ],
     },
+
     faqs: [
       {
         label: "Cotizaciones y diseños",
@@ -139,36 +136,6 @@ export const serviceDetailData = {
               "Puedes consultarnos previamente sobre las condiciones de acompañamiento del estudio. Buscamos mantener un ambiente tranquilo, cómodo y adecuado para el desarrollo de cada sesión.",
           },
         ],
-      },      
-    ],
-    gallery: [
-      {
-        id: "tattoo-1",
-        src: "/src/assets/images/gallery/tattoo_32.jpg",
-        alt: "Perforaciones en nariz y labios con joyería metálica",
-        title: "El legado del guerrero",
-        category: "tattoo",
-      },
-      {
-        id: "tattoo-2",
-        src: "/src/assets/images/gallery/tattoo_37.jpg",
-        alt: "Oreja con múltiples perforaciones en el lóbulo y hélix junto a un pequeño tatuaje de rosa",
-        title: "Esencia Botánica",
-        category: "tattoo",
-      },
-      {
-        id: "tattoo-3",
-        src: "/src/assets/images/gallery/tattoo_03.png",
-        alt: "Oreja con perforación industrial, aros dorados y lóbulo",
-        title: "Latidos del tiempo",
-        category: "tattoo",
-      },
-      {
-        id: "tattoo-4",
-        src: "/src/assets/images/gallery/tattoo_gallery_22.jpeg",
-        alt: "Perforación en el ombligo con joyería colgante",
-        title: "Floración",
-        category: "tattoo",
       },
     ],
   },
@@ -179,7 +146,8 @@ export const serviceDetailData = {
     hook: "Precisión, estética y bioseguridad en cada perforación.",
     description:
       "Realizamos perforaciones corporales con técnica aséptica, agujas esterilizadas de un solo uso y joyería hipoalergénica en titanio grado implante para garantizar una cicatrización segura y estética.",
-    images: [piercingHero, piercingProcess, piercingDetail],
+    images: toSrcs(getImagesByGroup("piercing").slice(0, 3)),
+    gallery: getImagesByGroup("piercing"),
     cta: "Reservar cita",
 
     quickFacts: [
@@ -188,6 +156,7 @@ export const serviceDetailData = {
       { label: "Cicatrización", value: "6 a 12 semanas según zona" },
       { label: "Incluye", value: "Joyería en titanio + guía de cuidado" },
     ],
+
     process: [
       {
         title: "Valoración anatómica",
@@ -210,6 +179,7 @@ export const serviceDetailData = {
           "Seguimiento de cicatrización y ajuste a joyería más corta cuando desinflame.",
       },
     ],
+
     care: {
       before: [
         "Asiste bien alimentado e hidratado.",
@@ -224,6 +194,7 @@ export const serviceDetailData = {
         "No duermas directamente sobre la perforación reciente.",
       ],
     },
+
     faqs: [
       {
         label: "Joyería y materiales",
@@ -258,36 +229,6 @@ export const serviceDetailData = {
         ],
       },
     ],
-    gallery: [
-      {
-        id: "piercing-1",
-        src: "/src/assets/images/piercing/piercing_04.jpg",
-        alt: "Perforaciones en nariz y labios con joyería metálica",
-        title: "Labio y nariz",
-        category: "Piercing",
-      },
-      {
-        id: "piercing-2",
-        src: "/src/assets/images/piercing/piercing_05.webp",
-        alt: "Oreja con múltiples perforaciones en el lóbulo y hélix junto a un pequeño tatuaje de rosa",
-        title: "Lóbulo y hélix",
-        category: "Piercing",
-      },
-      {
-        id: "piercing-3",
-        src: "/src/assets/images/piercing/piercing_06.webp",
-        alt: "Oreja con perforación industrial, aros dorados y lóbulo",
-        title: "Industrial y aro",
-        category: "Piercing",
-      },
-      {
-        id: "piercing-4",
-        src: "/src/assets/images/piercing/piercing_03.webp",
-        alt: "Perforación en el ombligo con joyería colgante",
-        title: "Ombligo",
-        category: "Piercing",
-      },
-    ],
   },
 
   design: {
@@ -296,7 +237,8 @@ export const serviceDetailData = {
     hook: "De una idea abstracta a una pieza única lista para tu piel.",
     description:
       "Desarrollamos ilustraciones y composiciones exclusivas pensadas desde cero para la anatomía de tu cuerpo, asegurando equilibrio, fluidez y un estilo propio que no verás repetido.",
-    images: [designHero, designProcess],
+    images: toSrcs(getImagesByCategory("line").slice(0, 2)),
+    gallery: getImagesByCategory("line").slice(0, 4),
     cta: "Solicitar diseño",
 
     quickFacts: [
@@ -384,36 +326,6 @@ export const serviceDetailData = {
         ],
       },
     ],
-    gallery: [
-      {
-        id: "design-1",
-        src: "/src/assets/images/design/design_08.jpg",
-        alt: "Diseño de tatuaje con paloma y rosas rojas",
-        title: "Paloma y rosas",
-        category: "Diseno",
-      },
-      {
-        id: "design-2",
-        src: "/src/assets/images/design/design_06.png",
-        alt: "Tatuaje en sombreado de figura femenina vendada con balanza y su boceto digital",
-        title: "Justicia y silencio",
-        category: "Diseno",
-      },
-      {
-        id: "design-3",
-        src: "/src/assets/images/design/design_05.png",
-        alt: "Diseño y tatuaje de manga completa con león y figuras en sombreado",
-        title: "Manga de realismo",
-        category: "Diseno",
-      },
-      {
-        id: "design-4",
-        src: "/src/assets/images/design/design_03.jpg",
-        alt: "Boceto previo y tatuaje de catrina en sombreado",
-        title: "Catrina en sombreado",
-        category: "Diseno",
-      },
-    ],
   },
 
   coverUp: {
@@ -422,7 +334,8 @@ export const serviceDetailData = {
     hook: "Dale una segunda vida a tu piel con una nueva propuesta.",
     description:
       "Evaluamos tatuajes antiguos, no deseados o desgastados para diseñar una transformación o cubrimiento coherente, integrando sombras, texturas y composiciones que armonicen con la pieza previa.",
-    images: [tattooHero, tattooProcess, tattooDetail],
+    images: toSrcs(getImagesByCategory("coverUp").slice(0, 3)),
+    gallery: getImagesByCategory("coverUp").slice(0, 4),
     cta: "Cotizar cubrimiento",
 
     quickFacts: [
@@ -469,36 +382,6 @@ export const serviceDetailData = {
         "No rasques ni retires costras; algunos cubrimientos requieren más de una sesión.",
       ],
     },
-    gallery: [
-      {
-        id: "design-1",
-        src: "/src/assets/images/design/design_08.jpg",
-        alt: "Perforación en oreja con joyería de titanio",
-        title: "Helix en titanio",
-        category: "Oreja",
-      },
-      {
-        id: "design-2",
-        src: "/src/assets/images/design/design_02.jpg",
-        alt: "Perforación estética en estudio",
-        title: "Lóbulo superior",
-        category: "Lóbulo",
-      },
-      {
-        id: "design-3",
-        src: "/src/assets/images/design/design_05.png",
-        alt: "Detalle de perforación corporal",
-        title: "Perforación facial",
-        category: "Facial",
-      },
-      {
-        id: "design-4",
-        src: "/src/assets/images/design/design_03.jpg",
-        alt: "Joyería biocompatible para perforación",
-        title: "Joyería grado implante",
-        category: "Joyería",
-      },
-    ],
 
     faqs: [
       {

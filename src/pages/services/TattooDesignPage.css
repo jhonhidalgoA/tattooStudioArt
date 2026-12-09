@@ -1,0 +1,27 @@
+/* Botón redondo de ampliar */
+.service-detail__work-zoom {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accent, #d4af37);
+  border-radius: 50%;
+  background: rgb(10 10 10 / 55%);
+  backdrop-filter: blur(4px);
+  color: var(--accent, #d4af37);
+  pointer-events: none;
+  transition:
+    background var(--duration-slow, 0.5s) var(--ease-out, ease),
+    color var(--duration-slow, 0.5s) var(--ease-out, ease),
+    transform var(--duration-slow, 0.5s) var(--ease-out, ease);
+}
+
+.service-detail__work:is(:hover, :focus-visible) .service-detail__work-zoom {
+  background: var(--accent, #d4af37);
+  color: var(--on-accent, #0a0a0a);
+  transform: scale(1.1);
+}
