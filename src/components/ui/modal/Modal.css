@@ -446,6 +446,6 @@
   .card-modal__avatar,
   .card-modal__artist-name,
   .card-modal .card-modal__cta {
-    transition: none; /* nuevo: el botón también respeta reduced-motion */
+    transition: none; 
   }
 }

@@ -19,8 +19,8 @@ export const buttonData = {
   // Botón del Hero
   hero: {
     label: "Reservar cita",
-    variant: "outline",
-    href: "#contacto",
+    variant: "outline",    
+    href: "/#contact",
   },
 
   // Botón del formulario de Contacto
@@ -32,8 +32,8 @@ export const buttonData = {
   },
     modalCta: {
     label: "Quiero algo así",
-    vvariant: "outline",
-    href: "#", 
+    variant: "outline",
+     href: "/#contact", 
     fullWidth: true,
   },
 };

@@ -4,13 +4,13 @@ import "./Button.css";
 
 export default function Button({
   label,
-  variant = "outline", // "link" | "outline" | "solid"
+  variant = "outline", 
   href,
   type = "button",
   arrow = false,
   fullWidth = false,
   className = "",
-  ...rest // onClick, disabled, aria-*, etc.
+  ...rest 
 }) {
   const classes = [
     "btn",
@@ -32,8 +32,7 @@ export default function Button({
       )}
     </>
   );
-
-  // Con href: enlace. Rutas internas ("/...") usan Link; anclas y externos usan <a>.
+  
   if (href) {
     return href.startsWith("/") ? (
       <Link to={href} className={classes} {...rest}>
@@ -44,9 +43,7 @@ export default function Button({
         {content}
       </a>
     );
-  }
-
-  // Sin href: botón real (por ejemplo, el submit del formulario).
+  }  
   return (
     <button type={type} className={classes} {...rest}>
       {content}

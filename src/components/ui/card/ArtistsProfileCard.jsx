@@ -69,7 +69,7 @@ export default function ArtistsProfileCard({ artist }) {
             <Button
               {...buttonData.hero}
               label={`Agendar con ${firstName}`}
-              href="/#contacto"
+              href="/#contact"
               className="artist__profile-cta"
             />
 

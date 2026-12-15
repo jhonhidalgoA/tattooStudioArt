@@ -65,7 +65,7 @@ export const imagesData = [
   /* footer */
   {
     id: 5,
-    src: "/src/assets/images/gallery/tatoo_gallery_2.jpg",
+    src: "/images/gallery/tattoo_gallery_8.webp",
     alt: "Tatuaje de dos golondrinas, flores rojas y formas geométricas en la cadera",
     title: "Vuelo Geométrico",
     category: "traditional",
@@ -76,7 +76,7 @@ export const imagesData = [
   },
   {
     id: 6,
-    src: "/src/assets/images/gallery/tattoo_gallery_10.jpg",
+    src: "/images/gallery/tattoo_gallery_7.webp",
     alt: "Tatuaje tribal negro de líneas fluidas sobre el hombro y el cuello",
     title: "Fuego Negro",
     category: "tribal",
@@ -87,7 +87,7 @@ export const imagesData = [
   },
   {
     id: 7,
-    src: "/src/assets/images/gallery/tattoo_gallery_9.jpg",
+    src: "/images/gallery/tattoo_gallery_4.webp",
     alt: "Tatuaje tribal negro simétrico que recorre la espalda y sigue la columna",
     title: "Columna Viva",
     category: "tribal",
@@ -109,7 +109,7 @@ export const imagesData = [
   },
   {
     id: 9,
-    src: "/src/assets/images/gallery/tattoo_gallery_5.jpg",
+    src: "/images/gallery/design_10.webp",
     alt: "Tatuaje de una mariposa en tonos naranja y ámbar",
     title: "Vuelo Ámbar",
     category: "realism",

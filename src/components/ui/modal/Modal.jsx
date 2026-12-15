@@ -332,7 +332,7 @@ export default function CardModal({
                 <div className="card-modal__artist">{artistContent}</div>
               ))}
 
-            <Button {...buttonData.modalCta} className="card-modal__cta" />
+            <Button {...buttonData.modalCta} className="card-modal__cta" onClick={onClose} />
 
             {tags.length > 0 && (
               <ul className="card-modal__tags">
